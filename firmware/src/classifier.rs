@@ -12,7 +12,7 @@ pub enum WindowState {
     Open,
 }
 
-/// A single magnetic field reading (raw 12-bit per axis, ±80 mT range)
+/// A single magnetic field reading (fixed 39.0625 µT/LSB, independent of the sensor range)
 #[derive(Clone, Copy, Debug)]
 pub struct MagSample {
     pub x_raw: i16,
@@ -21,7 +21,7 @@ pub struct MagSample {
 }
 
 impl MagSample {
-    /// Sensitivity for TMAG5273A2 ±80 mT range: 80000 µT / 2048 ≈ 39.0625 µT/LSB
+    /// Fixed scale used by the classifier: 39.0625 µT/LSB (converted from mT in tasks/window.rs)
     const UT_PER_LSB: f32 = 39.0625;
 
     pub fn x_mt(&self) -> f32 {

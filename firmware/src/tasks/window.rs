@@ -351,14 +351,18 @@ fn init_tmag(
         .conversion_average(ConversionAverage::X1)
         .magnetic_channels_enabled(MagneticChannel::XYZ)
         .temp_channel_enabled(false)
-        .xy_range(Range::High)
-        .z_range(Range::High)
+        .xy_range(TMAG_RANGE)
+        .z_range(TMAG_RANGE)
         .sleep_time(SleepTime::Ms1000)
         .build()
         .map_err(|_| ())?;
 
     sensor.init(&config).map_err(|_| ())
 }
+
+/// TMAG5273A2 (version 2): Range::Low = ±133 mT, Range::High = ±266 mT.
+const TMAG_RANGE: Range = Range::Low;
+const TMAG_FULL_SCALE_MT: f32 = 133.0;
 
 fn configure_tmag_wake_and_sleep<I2C, D>(
     tmag: &mut Tmag5273<I2C, tmag5273::Configured, D>,
@@ -368,7 +372,8 @@ where
     I2C: embedded_hal::i2c::I2c,
     D: embedded_hal::delay::DelayNs,
 {
-    let threshold_code = (threshold_mt * 128.0 / 80.0) as i8;
+    // Threshold registers are 8-bit two's complement: 1 LSB = full scale / 128.
+    let threshold_code = (threshold_mt * 128.0 / TMAG_FULL_SCALE_MT) as i8;
     tmag.set_thresholds(&ThresholdConfig {
         x: tmag5273::Lsb(threshold_code),
         y: tmag5273::Lsb(threshold_code),
