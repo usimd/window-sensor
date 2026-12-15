@@ -6,13 +6,13 @@
 [![codecov](https://codecov.io/gh/usimd/window-sensor/branch/main/graph/badge.svg)](https://codecov.io/gh/usimd/window-sensor)
 [![Upload to AISLER](https://img.shields.io/badge/Upload_to_-AISLER-ff8000)](https://aisler.net/p/new?url=https://raw.githubusercontent.com/usimd/window-sensor/refs/heads/main/window-sensor.kicad_pcb&ref=github)
 
-BLE window/door sensor built around the u-blox NORA-B226 (nRF54L10). Broadcasts open/closed/tilt state via BTHome v2 non-connectable advertising. MCUboot OTA-capable.
+BLE window/door sensor built around the u-blox NORA-B216 (nRF54L10). Broadcasts open/closed/tilt state via BTHome v2 non-connectable advertising. MCUboot OTA-capable.
 
 ![Rendered PCB](window-sensor.png)
 
 ## Hardware
 
-- **MCU**: nRF54L10 (Cortex-M33, 1 MiB RRAM, 192 KB RAM) in u-blox NORA-B226-00B module
+- **MCU**: nRF54L10 (Cortex-M33, 1 MiB RRAM, 192 KB RAM) in u-blox NORA-B216-00B module
 - **Sensor**: TMAG5273 3D Hall-effect sensor for contactless magnet detection
 - **Power**: CR14250 (½AA) lithium cell, target multi-year battery life
 - **Enclosure**: 3D-printed case with magnet holder (FreeCAD, `case/`)

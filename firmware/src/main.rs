@@ -241,11 +241,11 @@ async fn main(spawner: Spawner) {
     let sdc = unwrap!(sdc_builder.build(sdc_p, rng, mpsl, SDC_MEM.init(sdc::Mem::new()),));
 
     // --- LED boot flash (blue, 50ms) ---
-    let mut led_blue = Led::new(Output::new(p.P1_08, Level::Low, OutputDrive::Standard));
+    let mut led_blue = Led::new(Output::new(p.P1_13, Level::Low, OutputDrive::Standard));
     led_blue.flash_ms(50).await;
 
     // --- I2C bus init (100 kHz, shared between TMAG5273, LIS2DTW12, SHT4x) ---
-    let recovery = drivers::i2c::recover_bus(p.P1_02.reborrow(), p.P1_03.reborrow(), Pull::None);
+    let recovery = drivers::i2c::recover_bus(p.P1_11.reborrow(), p.P1_12.reborrow(), Pull::None);
     if recovery.idle() {
         info!("[INIT] I2C bus idle: {}", recovery);
     } else {
@@ -265,8 +265,8 @@ async fn main(spawner: Spawner) {
         Twim::new(
             p.SERIAL20,
             Irqs,
-            p.P1_03, // SDA (B4 on NORA-B216)
-            p.P1_02, // SCL (A3 on NORA-B216)
+            p.P1_12, // SDA (B4 on NORA-B216)
+            p.P1_11, // SCL (A3 on NORA-B216)
             twim_config,
             twim_buf,
         ),
@@ -298,9 +298,9 @@ async fn main(spawner: Spawner) {
     // TMAG5273 WHO_AM_I
     {
         let tmag_bus = I2cDevice::new(i2c);
-        match Tmag5273::detect(tmag_bus, DeviceVariant::B1.default_address()) {
-            Ok(_) => info!("[INIT] TMAG5273 OK (addr=0x22)"),
-            Err(_) => error!("[INIT] TMAG5273 I2C error @ 0x22"),
+        match Tmag5273::detect(tmag_bus, DeviceVariant::A2.default_address()) {
+            Ok(_) => info!("[INIT] TMAG5273 OK (addr=0x35)"),
+            Err(_) => error!("[INIT] TMAG5273 I2C error @ 0x35"),
         }
     }
 
@@ -334,11 +334,11 @@ async fn main(spawner: Spawner) {
     }
 
     // --- HALL interrupt pin (active-low from TMAG5273 INT) ---
-    let hall_int = Input::new(p.P1_04, Pull::Up);
+    let hall_int = Input::new(p.P0_00, Pull::Up);
 
     // --- MEMS interrupt pins (active-low from LIS2DTW12 INT1/INT2) ---
-    let mems_int1 = Input::new(p.P1_05, Pull::Up);
-    let mems_int2 = Input::new(p.P1_06, Pull::Up);
+    let mems_int1 = Input::new(p.P0_01, Pull::Up);
+    let mems_int2 = Input::new(p.P0_02, Pull::Up);
 
     // --- Red LED for error/tamper indication (unused for now) ---
     let _led_red = Led::new(Output::new(p.P1_10, Level::Low, OutputDrive::Standard));

@@ -170,8 +170,8 @@ macro_rules! sensor_bus {
             Twim::new(
                 $p.SERIAL20,
                 Irqs,
-                $p.P1_03,
-                $p.P1_02,
+                $p.P1_12,
+                $p.P1_11,
                 twim_config,
                 TWIM_BUF.init([0; 16]),
             ),
@@ -234,11 +234,11 @@ async fn main(spawner: Spawner) {
 
     results.record("rram", rram_scratch(p.RRAMC));
 
-    let recovery = i2c::recover_bus(p.P1_02.reborrow(), p.P1_03.reborrow(), Pull::Up);
+    let recovery = i2c::recover_bus(p.P1_11.reborrow(), p.P1_12.reborrow(), Pull::Up);
     info!("[i2c] recovery: {}", recovery);
     info!("MEAS i2c_idle={}", u8::from(recovery.idle()));
-    let scl_pullup = sensors::external_pullup(p.P1_02.reborrow());
-    let sda_pullup = sensors::external_pullup(p.P1_03.reborrow());
+    let scl_pullup = sensors::external_pullup(p.P1_11.reborrow());
+    let sda_pullup = sensors::external_pullup(p.P1_12.reborrow());
     info!("MEAS i2c_pullup_scl={}", u8::from(scl_pullup));
     info!("MEAS i2c_pullup_sda={}", u8::from(sda_pullup));
     results.record(
@@ -261,9 +261,9 @@ async fn main(spawner: Spawner) {
         },
     );
 
-    let hall = Input::new(p.P1_04, Pull::Up);
-    let int1 = Input::new(p.P1_05, Pull::Down);
-    let int2 = Input::new(p.P1_06, Pull::Down);
+    let hall = Input::new(p.P0_00, Pull::Up);
+    let int1 = Input::new(p.P0_01, Pull::Down);
+    let int2 = Input::new(p.P0_02, Pull::Down);
     let present = |addr| found.contains(&addr);
 
     let lis_ok =
@@ -285,7 +285,7 @@ async fn main(spawner: Spawner) {
     );
     drop(bus);
 
-    blink_leds(p.P1_08, p.P1_10).await;
+    blink_leds(p.P1_13, p.P1_10).await;
     results.record("leds", Outcome::Info);
 
     let (mpsl_p, sdc_p, cracen_p) = ble_peripherals!(p);
@@ -597,13 +597,13 @@ fn i2c_scan(bus: &mut i2c::TimeoutTwim<'_>) -> Vec<u8, 16> {
     }
     info!("[i2c] ACK from {=[u8]:#04x}", found[..]);
     info!("MEAS i2c_ack_19={}", u8::from(found.contains(&0x19)));
-    info!("MEAS i2c_ack_22={}", u8::from(found.contains(&0x22)));
+    info!("MEAS i2c_ack_35={}", u8::from(found.contains(&0x35)));
     info!("MEAS i2c_ack_44={}", u8::from(found.contains(&0x44)));
     found
 }
 
 async fn blink_leds(
-    blue: Peri<'static, peripherals::P1_08>,
+    blue: Peri<'static, peripherals::P1_13>,
     red: Peri<'static, peripherals::P1_10>,
 ) {
     let mut blue = Output::new(blue, Level::Low, OutputDrive::Standard);

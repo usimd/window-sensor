@@ -81,10 +81,6 @@ bringup-pyocd:
     uvx --from pyocd pyocd flash --target nrf54l --format elf \
         firmware/target/thumbv8m.main-none-eabihf/debug/bringup
 
-# Raw register-level I2C debug session from the first prototype (not clippy-clean)
-hwtest-i2c:
-    cd firmware && HWTEST_BARE=1 cargo run --features embedded-bin,hwtest-i2c --bin hwtest_i2c
-
 # Per-board factory test in the panel (pogo clamp, DPS-150 at 3.0 V, Pico probe, magnet, UT139C).
 # stage=top after the top-side reflow; stage=full after the bottom side (ends with production flash).
 factory-test stage *args:

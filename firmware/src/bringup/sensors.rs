@@ -172,7 +172,7 @@ pub mod lis2dtw12 {
 pub mod tmag5273 {
     use super::*;
 
-    pub const ADDR: u8 = 0x22;
+    pub const ADDR: u8 = 0x35; // TMAG5273A2 (A family)
     pub const DEVICE_CONFIG_2: u8 = 0x01;
     const SENSOR_CONFIG_1: u8 = 0x02;
     const INT_CONFIG_1: u8 = 0x08;

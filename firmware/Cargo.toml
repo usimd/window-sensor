@@ -21,12 +21,6 @@ path = "src/bringup.rs"
 test = false
 required-features = ["embedded-bin"]
 
-[[bin]]
-name = "hwtest_i2c"
-path = "src/hwtest_i2c.rs"
-test = false
-required-features = ["embedded-bin", "hwtest-i2c"]
-
 # === Host-portable dependencies (lib only needs these) ===
 [dependencies]
 fixed = "1.10"
@@ -39,7 +33,7 @@ minicbor = { version = "2", default-features = false }
 # Embassy runtime
 embassy-executor = { version = "0.10", default-features = false, features = ["platform-cortex-m", "executor-thread", "executor-interrupt", "defmt"] }
 embassy-time = { version = "0.5", default-features = false, features = ["defmt", "defmt-timestamp-uptime"] }
-embassy-nrf = { version = "0.11", default-features = false, features = ["defmt", "nrf54l10-app-s", "time-driver-grtc", "gpiote", "unstable-pac", "time", "nfc-pins-as-gpio"] }
+embassy-nrf = { version = "0.11", default-features = false, features = ["defmt", "nrf54l10-app-s", "time-driver-grtc", "gpiote", "unstable-pac", "time"] }
 embassy-sync = { version = "0.8", features = ["defmt"] }
 embassy-futures = "0.1"
 embassy-embedded-hal = { version = "0.6", default-features = false }
@@ -87,7 +81,6 @@ embedded-bin = []       # Build the no_std embedded firmware binary target
 debug-uart = []         # Enable UART streaming (dev only — adds ~2 KB flash)
 ids = []                # MEMS intrusion detection subsystem
 soc-heater = []         # SHT4x heater-based SoC estimation
-hwtest-i2c = []         # Build the raw I2C register-level debug binary (not clippy-clean)
 
 [profile.release]
 codegen-units = 1

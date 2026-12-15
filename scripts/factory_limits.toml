@@ -16,7 +16,7 @@ i2c_idle = { eq = 1 }
 i2c_pullup_scl = { eq = 1 }
 i2c_pullup_sda = { eq = 1 }
 i2c_ack_19 = { eq = 1 }
-i2c_ack_22 = { eq = 1 }
+i2c_ack_35 = { eq = 1 }
 lis_whoami = { eq = 0x44 }
 lis_g_mg = { min = 850, max = 1150 }
 # Self-test output change window from the LIS2DW12 datasheet / ST AN5038.

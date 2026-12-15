@@ -345,7 +345,7 @@ fn init_tmag(
     >,
     (),
 > {
-    let sensor = Tmag5273::new_with_delay(bus, DeviceVariant::B1, Delay);
+    let sensor = Tmag5273::new_with_delay(bus, DeviceVariant::A2, Delay);
     let config = TmagConfigBuilder::new()
         .operating_mode(OperatingMode::WakeUpAndSleep)
         .conversion_average(ConversionAverage::X1)
